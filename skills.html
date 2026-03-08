@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eric Shen | Skills</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0B1F3A;--blue:#1B4F8C;--mid:#2D7DD2;--accent:#4EADFF;--silver:#A8B8CC;--white:#F5F9FF;--gray:#617080;--card-bg:#132033;--border:rgba(77,173,255,.18);}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Sora',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 6%;background:rgba(11,31,58,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--accent);letter-spacing:.02em;text-decoration:none;}
+    .nav-links{display:flex;gap:2.4rem;list-style:none;}
+    .nav-links a{color:var(--silver);text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:color .25s;padding-bottom:.2rem;border-bottom:2px solid transparent;}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent);border-bottom-color:var(--accent);}
+    .page{position:relative;z-index:1;padding:9rem 6% 6rem;max-width:1100px;margin:0 auto;}
+    .page-header{margin-bottom:3.5rem;animation:fadeUp .6s both;}
+    .section-label{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem;}
+    .section-title{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.15;color:var(--white);margin-bottom:.75rem;}
+    .section-sub{color:var(--silver);font-size:.95rem;line-height:1.75;max-width:580px;}
+    /* SKILLS GRID */
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.6rem;margin-top:3rem;}
+    .skill-card{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:2rem;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden;opacity:0;transform:translateY(28px);}
+    .skill-card.visible{opacity:1;transform:translateY(0);transition:opacity .6s ease,transform .6s ease,border-color .3s,box-shadow .3s;}
+    .skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--accent),transparent);opacity:0;transition:opacity .3s;}
+    .skill-card:hover{transform:translateY(-5px)!important;border-color:rgba(78,173,255,.35);box-shadow:0 16px 40px rgba(0,0,0,.35);}
+    .skill-card:hover::before{opacity:1;}
+    .skill-icon{font-size:2.2rem;margin-bottom:1rem;}
+    .skill-title{font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:.6rem;}
+    .skill-desc{font-size:.84rem;color:var(--silver);line-height:1.75;margin-bottom:1.3rem;}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+    .tag{font-size:.7rem;font-weight:600;letter-spacing:.08em;padding:.25rem .65rem;border-radius:100px;background:rgba(78,173,255,.1);color:var(--accent);border:1px solid rgba(78,173,255,.2);}
+    /* PROFICIENCY BARS */
+    .prof-section{margin-top:5rem;animation:fadeUp .6s .2s both;}
+    .prof-title{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--white);margin-bottom:2rem;}
+    .prof-item{margin-bottom:1.4rem;}
+    .prof-header{display:flex;justify-content:space-between;margin-bottom:.5rem;}
+    .prof-name{font-size:.88rem;font-weight:600;color:var(--white);}
+    .prof-pct{font-size:.8rem;color:var(--accent);font-weight:600;}
+    .prof-bar{height:6px;background:rgba(78,173,255,.12);border-radius:100px;overflow:hidden;}
+    .prof-fill{height:100%;border-radius:100px;background:linear-gradient(to right,var(--mid),var(--accent));width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+    footer{text-align:center;padding:2rem 6%;border-top:1px solid var(--border);color:var(--gray);font-size:.78rem;letter-spacing:.06em;position:relative;z-index:1;}
+    footer span{color:var(--accent);}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:540px){.nav-links{gap:1.2rem;}.nav-links a{font-size:.72rem;}.skills-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Eric Shen.</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html" class="active">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <p class="section-label">Core Competencies</p>
+    <h1 class="section-title">Skills &amp; Expertise</h1>
+    <p class="section-sub">A blend of financial acumen and technical proficiency that powers data-driven decision making at every level of an organization.</p>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">📈</div>
+      <div class="skill-title">Financial Planning &amp; Analysis</div>
+      <div class="skill-desc">End-to-end FP&amp;A ownership: budgeting, forecasting, variance analysis, and long-range planning with clear executive storytelling.</div>
+      <div class="skill-tags"><span class="tag">Budgeting</span><span class="tag">Forecasting</span><span class="tag">Variance Analysis</span><span class="tag">LRP</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🟢</div>
+      <div class="skill-title">Advanced Excel</div>
+      <div class="skill-desc">Complex financial models, dynamic dashboards, and automated workflows using Power Query, advanced formulas, and VBA macros.</div>
+      <div class="skill-tags"><span class="tag">Power Query</span><span class="tag">VBA</span><span class="tag">Dynamic Arrays</span><span class="tag">Pivot Tables</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔷</div>
+      <div class="skill-title">Power BI</div>
+      <div class="skill-desc">End-to-end BI solutions from data modeling and DAX calculations to interactive reports and automated refresh pipelines.</div>
+      <div class="skill-tags"><span class="tag">DAX</span><span class="tag">Data Modeling</span><span class="tag">Power Query</span><span class="tag">Reports</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧮</div>
+      <div class="skill-title">Financial Modeling</div>
+      <div class="skill-desc">Three-statement models, DCF valuations, scenario/sensitivity analysis, and M&amp;A models built to institutional standards.</div>
+      <div class="skill-tags"><span class="tag">3-Statement</span><span class="tag">DCF</span><span class="tag">Scenario Analysis</span><span class="tag">M&amp;A</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-title">Data &amp; Reporting</div>
+      <div class="skill-desc">SQL querying for financial data extraction, automated management reporting packages, and KPI dashboard design.</div>
+      <div class="skill-tags"><span class="tag">SQL</span><span class="tag">KPI Design</span><span class="tag">Automation</span><span class="tag">MIS Reporting</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💼</div>
+      <div class="skill-title">Business Partnering</div>
+      <div class="skill-desc">Translating financial data into actionable insights for non-finance stakeholders, supporting strategic and operational decision-making.</div>
+      <div class="skill-tags"><span class="tag">Stakeholder Mgmt</span><span class="tag">Executive Reporting</span><span class="tag">Strategic Finance</span></div>
+    </div>
+  </div>
+
+  <div class="prof-section">
+    <h2 class="prof-title">Proficiency Levels</h2>
+    <div class="prof-item"><div class="prof-header"><span class="prof-name">Microsoft Excel</span><span class="prof-pct">98%</span></div><div class="prof-bar"><div class="prof-fill" data-width="98"></div></div></div>
+    <div class="prof-item"><div class="prof-header"><span class="prof-name">Power BI</span><span class="prof-pct">92%</span></div><div class="prof-bar"><div class="prof-fill" data-width="92"></div></div></div>
+    <div class="prof-item"><div class="prof-header"><span class="prof-name">Financial Modeling</span><span class="prof-pct">95%</span></div><div class="prof-bar"><div class="prof-fill" data-width="95"></div></div></div>
+    <div class="prof-item"><div class="prof-header"><span class="prof-name">FP&amp;A / Budgeting</span><span class="prof-pct">97%</span></div><div class="prof-bar"><div class="prof-fill" data-width="97"></div></div></div>
+    <div class="prof-item"><div class="prof-header"><span class="prof-name">SQL / Data Analysis</span><span class="prof-pct">80%</span></div><div class="prof-bar"><div class="prof-fill" data-width="80"></div></div></div>
+    <div class="prof-item"><div class="prof-header"><span class="prof-name">Power Query / DAX</span><span class="prof-pct">88%</span></div><div class="prof-bar"><div class="prof-fill" data-width="88"></div></div></div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <span>Eric Shen</span> · Built with purpose. Designed to impress.</p>
+</footer>
+
+<script>
+  // Animate cards on scroll
+  const cards = document.querySelectorAll('.skill-card');
+  const cardObserver = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(c => cardObserver.observe(c));
+
+  // Animate proficiency bars
+  const bars = document.querySelectorAll('.prof-fill');
+  const barObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.width + '%';
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => barObserver.observe(b));
+</script>
+</body>
+</html>

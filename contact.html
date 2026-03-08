@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eric Shen | Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0B1F3A;--blue:#1B4F8C;--mid:#2D7DD2;--accent:#4EADFF;--silver:#A8B8CC;--white:#F5F9FF;--gray:#617080;--card-bg:#132033;--border:rgba(77,173,255,.18);}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Sora',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 6%;background:rgba(11,31,58,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--accent);letter-spacing:.02em;text-decoration:none;}
+    .nav-links{display:flex;gap:2.4rem;list-style:none;}
+    .nav-links a{color:var(--silver);text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:color .25s;padding-bottom:.2rem;border-bottom:2px solid transparent;}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent);border-bottom-color:var(--accent);}
+    .page{position:relative;z-index:1;padding:9rem 6% 6rem;max-width:780px;margin:0 auto;flex:1;width:100%;}
+    .page-header{margin-bottom:3rem;animation:fadeUp .6s both;text-align:center;}
+    .section-label{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem;}
+    .section-title{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.15;color:var(--white);margin-bottom:.75rem;}
+    .section-sub{color:var(--silver);font-size:.95rem;line-height:1.75;max-width:500px;margin:0 auto;}
+    /* CONTACT CHIPS */
+    .contact-links{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin:2.5rem 0;animation:fadeUp .6s .15s both;}
+    .contact-chip{display:flex;align-items:center;gap:.6rem;padding:.9rem 1.7rem;border-radius:8px;border:1px solid var(--border);background:var(--card-bg);color:var(--silver);text-decoration:none;font-size:.85rem;font-weight:600;transition:border-color .25s,color .25s,transform .2s,box-shadow .25s;}
+    .contact-chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(78,173,255,.2);}
+    .contact-chip svg{width:18px;height:18px;flex-shrink:0;}
+    /* FORM */
+    .contact-form{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:2.5rem;animation:fadeUp .6s .25s both;}
+    .form-title{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--white);margin-bottom:1.8rem;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem;}
+    .form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.2rem;}
+    .form-group label{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--silver);}
+    .form-group input,.form-group textarea{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem;color:var(--white);font-family:'Sora',sans-serif;font-size:.88rem;outline:none;transition:border-color .25s,box-shadow .25s;resize:vertical;}
+    .form-group input:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(78,173,255,.12);}
+    .form-group input::placeholder,.form-group textarea::placeholder{color:var(--gray);}
+    .form-group textarea{min-height:130px;}
+    .btn-submit{width:100%;padding:1rem;border-radius:8px;background:var(--mid);color:#fff;font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.06em;border:none;cursor:pointer;transition:background .25s,transform .2s,box-shadow .25s;box-shadow:0 4px 24px rgba(45,125,210,.35);}
+    .btn-submit:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 8px 32px rgba(78,173,255,.4);}
+    footer{text-align:center;padding:2rem 6%;border-top:1px solid var(--border);color:var(--gray);font-size:.78rem;letter-spacing:.06em;position:relative;z-index:1;}
+    footer span{color:var(--accent);}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:580px){.form-row{grid-template-columns:1fr;}.nav-links{gap:1.2rem;}.nav-links a{font-size:.72rem;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Eric Shen.</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <p class="section-label">Let's Connect</p>
+    <h1 class="section-title">Get In Touch</h1>
+    <p class="section-sub">Open to new opportunities, collaborations, or a conversation about finance and data. Feel free to reach out.</p>
+  </div>
+
+  <div class="contact-links">
+    <a href="https://linkedin.com/in/yourprofile" class="contact-chip" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a href="mailto:your@email.com" class="contact-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+      your@email.com
+    </a>
+    <a href="https://github.com/yourusername" class="contact-chip" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      GitHub
+    </a>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-title">Send a Message</div>
+    <div class="form-row">
+      <div class="form-group"><label>First Name</label><input type="text" placeholder="Jane"/></div>
+      <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"/></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="jane@example.com"/></div>
+    <div class="form-group"><label>Subject</label><input type="text" placeholder="Collaboration opportunity..."/></div>
+    <div class="form-group"><label>Message</label><textarea placeholder="Tell me about your project or opportunity..."></textarea></div>
+    <button class="btn-submit" onclick="alert('Thanks for your message! (Connect this form to Formspree or Netlify Forms to receive real emails.)')">Send Message →</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <span>Eric Shen</span> · Built with purpose. Designed to impress.</p>
+</footer>
+</body>
+</html>
